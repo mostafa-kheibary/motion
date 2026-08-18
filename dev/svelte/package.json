@@ -1,0 +1,23 @@
+{
+    "name": "svelte-env",
+    "private": true,
+    "version": "12.42.2",
+    "type": "module",
+    "scripts": {
+        "dev": "yarn vite dev",
+        "dev-server": "yarn dev",
+        "build": "yarn vite build",
+        "preview": "yarn vite preview",
+        "prepare": "svelte-kit sync || echo ''"
+    },
+    "dependencies": {
+        "motion-s": "^12.42.2",
+        "svelte": "^5.29.0"
+    },
+    "devDependencies": {
+        "@sveltejs/adapter-static": "^3.0.8",
+        "@sveltejs/kit": "^2.20.0",
+        "@sveltejs/vite-plugin-svelte": "^5.0.0",
+        "vite": "^6.4.2"
+    }
+}

@@ -1,0 +1,7 @@
+src/render/components/motion/elements/
+src/render/components/motion/elements.ts
+src/render/components/motion/namespace.ts
+.svelte-kit/
+dist/
+test-results/
+playwright-report/

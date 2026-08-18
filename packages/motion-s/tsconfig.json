@@ -1,0 +1,22 @@
+{
+    "extends": "../config/tsconfig.json",
+    "exclude": [
+        "node_modules",
+        "build",
+        "**/__tests__/*",
+        "types",
+        "dist",
+        "cypress",
+        "scripts"
+    ],
+    "compilerOptions": {
+        "baseUrl": "src",
+        "rootDir": "src",
+        "declarationDir": "types",
+        "outDir": "lib",
+        "noEmitOnError": true,
+        "verbatimModuleSyntax": false,
+        "isolatedModules": true,
+        "types": ["svelte"]
+    }
+}
