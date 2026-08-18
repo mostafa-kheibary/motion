@@ -8,9 +8,6 @@
         type AnimatePresenceState,
         type PresenceChildState,
     } from "./presence-child"
-    // #region agent log
-    import { debugLog } from "../../debug-log"
-    // #endregion
 
     let {
         children,
@@ -58,14 +55,8 @@
         },
         startExit(child) {
             exiting.add(child)
-            // #region agent log
-            debugLog("presence.startExit", { id: child.id, size: exiting.size })
-            // #endregion
         },
         endExit(child) {
-            // #region agent log
-            debugLog("presence.endExit", { id: child.id, size: exiting.size })
-            // #endregion
             if (!exiting.delete(child) || exiting.size) return
 
             forceRender?.()

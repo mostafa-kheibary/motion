@@ -20,9 +20,6 @@
         PresenceChildState,
     } from "../components/AnimatePresence/presence-child"
     import { createExitTransition } from "./utils/exit-transition"
-    // #region agent log
-    import { debugLog } from "../debug-log"
-    // #endregion
     import { getLayoutGroupContext } from "../context/LayoutGroupContext"
     import { getLazyContext } from "../context/LazyContext"
     import { getSwitchLayoutGroupContext } from "../context/SwitchLayoutGroupContext"
@@ -241,13 +238,6 @@
 
     function startExitAnimation() {
         if (!visualElement) return
-        // #region agent log
-        debugLog("startExitAnimation", {
-            layoutId: visualElement.getProps().layoutId,
-            hasExit: !!visualElement.getProps().exit,
-            hasProjection: !!visualElement.projection,
-        })
-        // #endregion
         if (presenceRoot?.mode === "popLayout") popExitingElement()
         measureLayout?.exit()
         updatePresence()
@@ -256,11 +246,6 @@
 
     function cancelExitAnimation() {
         if (!visualElement) return
-        // #region agent log
-        debugLog("cancelExitAnimation", {
-            layoutId: visualElement.getProps().layoutId,
-        })
-        // #endregion
         removePopStyles?.()
         measureLayout?.enter()
         updatePresence()
@@ -325,7 +310,10 @@
                       presence.enter()
                       presenceRoot.endExit(presence)
                   },
-                  onRemove: () => presenceRoot.endExit(presence),
+                  onRemove: () => {
+                      measureLayout?.willRemove()
+                      presenceRoot.endExit(presence)
+                  },
               })
             : { duration: 0 }
 
@@ -387,7 +375,7 @@
     })
 </script>
 
-<svelte:element this={is} {...html} {@attach attach} out:exit|global>
+<svelte:element this={is} {...html} {@attach attach} out:exit>
     {#if isMotionValue(children)}
         {text}
     {:else if typeof children === "function"}

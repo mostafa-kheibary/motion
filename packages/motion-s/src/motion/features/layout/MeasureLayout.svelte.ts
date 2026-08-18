@@ -11,9 +11,6 @@ import type { PresenceChildState } from "../../../components/AnimatePresence/pre
 import type { MotionProps } from "../../types"
 import { isRefObject } from "../../../utils/is-ref-object"
 import { snapshotProjectionTree } from "./snapshot-tree"
-// #region agent log
-import { debugLog } from "../../../debug-log"
-// #endregion
 
 let hasTakenAnySnapshot = false
 let measureId = 0
@@ -21,6 +18,7 @@ let measureId = 0
 export interface MeasureLayoutControls {
     exit: () => void
     enter: () => void
+    willRemove: () => void
     didUpdate: () => void
 }
 
@@ -38,6 +36,7 @@ export function bindMeasureLayout(
 
     const id = "measure-layout-" + measureId++
     const safeToRemove = () => presence?.onExitComplete(id)
+    let isRemoving = false
 
     $effect(() => presence?.register(id))
 
@@ -62,20 +61,16 @@ export function bindMeasureLayout(
         globalProjectionState.hasEverUpdated = true
         mounted = true
 
-        // #region agent log
-        debugLog(
-            "measureLayout.mount",
-            {
-                layoutId,
-                stackMembers: projection.getStack()?.members.length ?? 0,
-                isLead: projection.isLead(),
-            },
-            "B"
-        )
-        // #endregion
-
         return () => {
             hasTakenAnySnapshot = true
+            /**
+             * Svelte detaches the element before running teardown, so the
+             * surrounding layout has already changed but hasn't been painted.
+             * Updating here rather than waiting for the post-render check means
+             * siblings animate from their old box instead of flashing into
+             * their new one for a frame.
+             */
+            if (isRemoving) projection.root!.didUpdate()
             projection.scheduleCheckAfterUnmount()
             if (layoutGroup.group) layoutGroup.group.remove(projection)
             if (switchLayoutGroup.deregister) {
@@ -119,37 +114,6 @@ export function bindMeasureLayout(
         const props = visualElement.getProps() as MotionProps
         projection.options.layoutAnchor = props.layoutAnchor
         projection.root!.didUpdate()
-        // #region agent log
-        if (props.layoutId) {
-            frame.postRender(() => {
-                const stack = projection.getStack()
-                debugLog(
-                    "stack.afterDidUpdate",
-                    {
-                        layoutId: props.layoutId,
-                        members: stack?.members.map((member: any) => ({
-                            isLead: member.isLead(),
-                            hasProjectionDelta: !!member.projectionDelta,
-                            hasLayout: !!member.layout,
-                            hasTarget: !!member.target,
-                            isVisible: member.isVisible,
-                            resumeFrom: !!member.resumeFrom,
-                            animationValues: member.animationValues
-                                ? {
-                                      opacity: member.animationValues.opacity,
-                                      opacityExit:
-                                          member.animationValues.opacityExit,
-                                  }
-                                : null,
-                            opacity: (member.instance as HTMLElement)?.style
-                                ?.opacity,
-                        })),
-                    },
-                    "C"
-                )
-            })
-        }
-        // #endregion
         microtask.postRender(() => {
             if (!projection.currentAnimation && projection.isLead()) {
                 safeToRemove()
@@ -168,18 +132,6 @@ export function bindMeasureLayout(
             snapshotProjectionTree(projection)
             projection.willUpdate()
 
-            // #region agent log
-            debugLog(
-                "measureLayout.exit",
-                {
-                    layoutId: (visualElement.getProps() as MotionProps).layoutId,
-                    stackMembers: projection.getStack()?.members.length ?? 0,
-                    isLead: projection.isLead(),
-                },
-                "B"
-            )
-            // #endregion
-
             if (!projection.relegate()) {
                 frame.postRender(() => {
                     const stack = projection.getStack()
@@ -195,6 +147,20 @@ export function bindMeasureLayout(
             snapshotProjectionTree(projection)
             projection.willUpdate()
             projection.promote()
+        },
+
+        /**
+         * Called the frame before Svelte takes the element out of the DOM.
+         * React snapshots here because every component re-renders when a
+         * presence child is finally removed; without it the surrounding layout
+         * has nothing to animate from and simply jumps to its new size.
+         * `scheduleCheckAfterUnmount` runs the matching `didUpdate` once the
+         * element has actually gone.
+         */
+        willRemove() {
+            isRemoving = true
+            snapshotProjectionTree(projection)
+            projection.willUpdate()
         },
 
         didUpdate() {

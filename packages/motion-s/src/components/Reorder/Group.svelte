@@ -1,7 +1,10 @@
 <script>
+    import { tick } from "svelte"
+    import { visualElementStore } from "motion-dom"
     import { invariant } from "motion-utils"
     import { setReorderContext } from "../../context/ReorderContext"
     import { checkReorder } from "./utils/check-reorder"
+    import { snapshotProjectionTree } from "../../motion/features/layout/snapshot-tree"
     import Motion from "../../motion/Motion.svelte"
 
     let {
@@ -34,6 +37,20 @@
         const newOrder = checkReorder(order, item, offset, velocity)
         if (order !== newOrder) {
             isReordering = true
+
+            /**
+             * Reordering only moves existing DOM nodes, so nothing else marks
+             * the items as dirty. Snapshot them here, while they're still in
+             * their old positions, and update once Svelte has moved them.
+             */
+            const projection = visualElementStore.get(
+                componentRef.current
+            )?.projection
+            if (projection) {
+                snapshotProjectionTree(projection)
+                projection.willUpdate()
+            }
+
             onReorder(
                 newOrder
                     .map((entry) => entry.value)
@@ -41,6 +58,8 @@
             )
             order.length = 0
             order.push(...newOrder)
+
+            if (projection) tick().then(() => projection.root.didUpdate())
         }
     }
 
