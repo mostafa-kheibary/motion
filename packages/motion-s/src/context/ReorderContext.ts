@@ -6,7 +6,7 @@ export interface ReorderContextProps<T> {
     axis: "x" | "y"
     registerItem: (item: T, layout: Box) => void
     updateOrder: (item: T, offset: number, velocity: number) => void
-    groupRef: RefObject<Element | null>
+    groupRef: RefObject<HTMLElement | SVGElement | null>
 }
 
 export interface ItemData<T> {

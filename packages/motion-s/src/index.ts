@@ -1,4 +1,6 @@
 export type * from "./animation/types"
+export type { Box } from "motion-utils"
+export type { Transition } from "motion-dom"
 export { default as AnimatePresence } from "./components/AnimatePresence/AnimatePresence.svelte"
 export { default as LayoutGroup } from "./components/LayoutGroup/LayoutGroup.svelte"
 export { default as LazyMotion } from "./components/LazyMotion/LazyMotion.svelte"
@@ -7,6 +9,7 @@ export * as Reorder from "./components/Reorder"
 export * from "./dom"
 export { m } from "./render/components/m/proxy"
 export { motion } from "./render/components/motion/proxy"
+export type { MotionComponent, MotionComponentOptions } from "./motion/create-motion-component"
 export type {
     ResolvedValues,
     ScrapeMotionValuesFromProps,
@@ -100,6 +103,7 @@ export { SwitchLayoutGroupContext } from "./context/SwitchLayoutGroupContext"
 
 export type { AnimatePresenceProps } from "./components/AnimatePresence/types"
 export type { LazyProps } from "./components/LazyMotion/types"
+export type { MotionConfigProps } from "./components/MotionConfig/types"
 export type {
     HydratedFeatureDefinition,
     HydratedFeatureDefinitions,

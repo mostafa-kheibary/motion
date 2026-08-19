@@ -38,7 +38,7 @@ export interface VisualElementOptions<Instance, RenderState = any> {
 export type { ResolvedValues }
 
 export type CreateVisualElement<
-    Props = {},
+    _Props = {},
     TagName extends keyof DOMMotionComponents | string = "div"
 > = (
     Component: TagName | string | any,

@@ -1,0 +1,14 @@
+<script lang="ts">
+    import { motion } from "motion-s"
+
+    import { css } from "$lib/react-port"
+</script>
+
+<svg viewBox="0 0 500 500" style={css({
+    width: 500,
+    height: 500,
+    border: "2px solid white",
+    borderRadius: 20,
+})}>
+    <motion.circle cx={300} cy={300} r={50} fill={"white"} drag dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }} />
+</svg>

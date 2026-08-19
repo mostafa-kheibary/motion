@@ -8,5 +8,8 @@ export function useSpring(
     source: MotionValue<string> | MotionValue<number> | string | number,
     options: UseSpringOptions = {}
 ): MotionValue<string> | MotionValue<number> {
-    return useFollowValue(source as any, { type: "spring", ...options })
+    return useFollowValue(source as any, {
+        type: "spring",
+        ...options,
+    }) as MotionValue<string> | MotionValue<number>
 }

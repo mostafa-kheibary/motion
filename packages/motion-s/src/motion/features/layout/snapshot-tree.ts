@@ -11,7 +11,8 @@ import type { IProjectionNode } from "motion-dom"
  * in line with what React would have snapshotted.
  */
 export function snapshotProjectionTree(projection: IProjectionNode) {
-    projection.root.nodes?.forEach((node) => {
+    projection.root?.nodes?.forEach((child) => {
+        const node = child as IProjectionNode
         if (node === projection || !node.instance) return
 
         const { layout, layoutId, alwaysMeasureLayout } = node.options

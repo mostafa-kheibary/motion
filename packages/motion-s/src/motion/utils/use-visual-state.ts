@@ -125,7 +125,7 @@ function makeLatestValues(
 
 export const makeUseVisualState =
     <I, RS>(config: UseVisualStateConfig<RS>): UseVisualState<I, RS> =>
-    (props: MotionProps, isStatic: boolean): VisualState<I, RS> => {
+    (props: MotionProps, _isStatic: boolean): VisualState<I, RS> => {
         const context = getMotionContext()
         const presenceContext = getPresenceContext()
         return makeState(config, props, context, presenceContext)

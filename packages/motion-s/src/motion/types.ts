@@ -1,5 +1,4 @@
 import type {
-    AnyResolvedKeyframe,
     MotionNodeOptions,
     MotionValue,
     SVGPathProperties,
@@ -46,6 +45,7 @@ export interface MotionProps extends MotionNodeOptions {
     style?: MotionStyle | string
     children?: Snippet | MotionValueNumber | MotionValueString | string
     is?: string | any
+    tabIndex?: number
     ref?:
         | MutableRefLike<HTMLElement | SVGElement | null>
         | ((node: HTMLElement | SVGElement | null) => void | (() => void))

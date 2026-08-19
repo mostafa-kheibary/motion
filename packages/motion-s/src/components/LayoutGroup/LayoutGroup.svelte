@@ -1,4 +1,5 @@
-<script>
+<script lang="ts">
+    import type { Snippet } from "svelte"
     import {
         getLayoutGroupContext,
         setLayoutGroupContext,
@@ -6,7 +7,15 @@
     import { getDeprecatedLayoutGroupContext } from "../../context/DeprecatedLayoutGroupContext"
     import { nodeGroup } from "motion-dom"
 
-    let { children, id, inherit = true } = $props()
+    let {
+        children,
+        id,
+        inherit = true,
+    }: {
+        children?: Snippet
+        id?: string
+        inherit?: boolean | "id"
+    } = $props()
 
     const parent = getLayoutGroupContext()
     const deprecated = getDeprecatedLayoutGroupContext()

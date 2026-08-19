@@ -41,4 +41,17 @@ describe("motion component rendering and styles", () => {
         const el = container.querySelector("#myCreatedMotionDiv")
         expect(el, container.innerHTML).toBeTruthy()
     })
+
+    it("creates a unique component per tag via the proxy", () => {
+        const paragraph = render(motion.p)
+        expect(paragraph.container.querySelector("p")).toBeTruthy()
+        paragraph.unmount()
+
+        const svg = render(motion.svg)
+        expect(svg.container.querySelector("svg")).toBeTruthy()
+        svg.unmount()
+
+        expect(motion.div).toBe(motion.div)
+        expect(motion.div).not.toBe(motion.span)
+    })
 })

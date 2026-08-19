@@ -1,0 +1,48 @@
+<script lang="ts">
+    import { motion, useMotionValue, useMotionTemplate, useTransform } from "motion-s"
+
+    const parent = {
+        background: "rgba(255,255,255,0.2)",
+        width: "50%",
+        height: 300,
+        display: "flex",
+        justifyContent: "stretch",
+        alignItems: "stretch",
+    };
+    const container = {
+        width: 600,
+        height: 300,
+        background: "rgba(255,255,255,0.5)",
+        borderRadius: 20,
+        display: "flex",
+        justifyContent: "flex-start",
+        alignItems: "center",
+    };
+    const child: Record<string, any> = {
+        width: 200,
+        height: 200,
+        borderRadius: 20,
+    };
+    const ref = { current: null }
+    const x = useMotionValue(0);
+    const y = useMotionValue(0);
+    const transform = $derived(useMotionTemplate `translate3d(${x}px, ${y}px, 0)`)
+    const color = useTransform(x, [0, 100, 200, 300], ["#f00", "#ff0", "#0f0", "#00f"]);
+    $effect(() => {
+        return transform.on("change", (v) => console.log(v));
+    })
+</script>
+
+<motion.div ref={ref} style={container}>
+    <motion.div drag={"x"} _dragX={x} _dragY={y} dragConstraints={ref} onMeasureDragConstraints={(constraints) => constraints} style={{
+    backgroundColor: color,
+    ...child,
+    // x,
+    // y,
+}} />
+    <motion.div style={{
+    transform,
+    backgroundColor: color,
+    ...child,
+}} />
+</motion.div>

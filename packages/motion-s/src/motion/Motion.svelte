@@ -36,6 +36,7 @@
         bindMeasureLayout,
         createProjectionNode,
     } from "./features/layout/MeasureLayout.svelte"
+    import type { MotionProps } from "./types"
     import { snapshotProjectionTree } from "./features/layout/snapshot-tree"
 
     let {
@@ -43,7 +44,7 @@
         children,
         ref,
         ...props
-    } = $props()
+    }: MotionProps = $props()
 
     const config = getMotionConfig()
     const presenceRoot = getAnimatePresenceState()
@@ -93,7 +94,7 @@
             : invariant(false, strictMessage, "lazy-strict-mode")
     }
 
-    let visualElement = $state.raw(undefined)
+    let visualElement = $state.raw<VisualElement | undefined>(undefined)
     const createVE = createDomVisualElement || lazy.renderer
 
     if (!config.isStatic && typeof window !== "undefined" && createVE) {
@@ -155,12 +156,14 @@
             : null
 
     let isMounted = false
-    const optimisedAppearId =
-        props[optimizedAppearDataAttribute]
-    let wantsHandoff = Boolean(optimisedAppearId) &&
+    const optimisedAppearId = props[optimizedAppearDataAttribute] as
+        | string
+        | undefined
+    let wantsHandoff =
+        Boolean(optimisedAppearId) &&
         typeof window !== "undefined" &&
-        !window.MotionHandoffIsComplete?.(optimisedAppearId) &&
-        window.MotionHasOptimisedAnimation?.(optimisedAppearId)
+        !window.MotionHandoffIsComplete?.(optimisedAppearId!) &&
+        window.MotionHasOptimisedAnimation?.(optimisedAppearId!)
 
     $effect.pre(() => {
         if (!visualElement) return
@@ -196,7 +199,7 @@
         }
         if (wantsHandoff) {
             queueMicrotask(() => {
-                window.MotionHandoffMarkAsComplete?.(optimisedAppearId)
+                window.MotionHandoffMarkAsComplete?.(optimisedAppearId!)
             })
             wantsHandoff = false
         }
@@ -209,9 +212,10 @@
      * animation until the exit has finished.
      */
     let isWaiting = false
-    let stopWaiting = undefined
+    let stopWaiting: (() => void) | undefined
 
-    function waitForExits(element) {
+    function waitForExits(element: HTMLElement) {
+        if (!presenceRoot) return
         isWaiting = true
         const prevDisplay = element.style.display
         element.style.display = "none"
@@ -229,6 +233,7 @@
      * are pushed to the visual element directly rather than through `$effect`.
      */
     function updatePresence() {
+        if (!visualElement) return
         visualElement.update(
             visualElement.getProps(),
             snapshotPresence(presence)
@@ -252,9 +257,10 @@
         measureLayout?.didUpdate()
     }
 
-    let removePopStyles = undefined
+    let removePopStyles: (() => void) | undefined
 
     function popExitingElement() {
+        if (!presenceRoot) return
         const element = visualElement?.current
         if (!isHTMLElement(element)) return
 
@@ -298,31 +304,34 @@
         }
     }
 
-    const exit = (node) =>
-        presence
-            ? createExitTransition(node, {
-                  onExit: () => {
-                      if (!visualElement) return false
-                      presenceRoot.startExit(presence)
-                      return presence.exit()
-                  },
-                  onEnter: () => {
-                      presence.enter()
-                      presenceRoot.endExit(presence)
-                  },
-                  onRemove: () => {
-                      measureLayout?.willRemove()
-                      presenceRoot.endExit(presence)
-                  },
-              })
-            : { duration: 0 }
+    const exit = (node: Element) => {
+        if (!presence || !presenceRoot) return { duration: 0 }
+        const root = presenceRoot
+        return createExitTransition(node, {
+            onExit: () => {
+                if (!visualElement) return false
+                root.startExit(presence)
+                return presence.exit()
+            },
+            onEnter: () => {
+                presence.enter()
+                root.endExit(presence)
+            },
+            onRemove: () => {
+                measureLayout?.willRemove()
+                root.endExit(presence)
+            },
+        })
+    }
 
-    const attach = (element) => {
-        if (presenceRoot?.isWaiting) waitForExits(element)
+    const attach = (element: HTMLElement | SVGElement) => {
+        if (presenceRoot?.isWaiting && element instanceof HTMLElement) {
+            waitForExits(element)
+        }
         visualState.onMount?.(element)
         visualElement?.mount(element)
         visualElement?.updateFeatures()
-        let refCleanup
+        let refCleanup: void | (() => void)
         if (typeof ref === "function") {
             refCleanup = ref(element)
         } else if (ref) {
@@ -352,13 +361,13 @@
             children: _c,
             is: _is,
             ref: _r,
-            isStatic: _s,
-            reducedMotion: _rm,
-            skipAnimations: _sa,
-            transformPagePoint: _tpp,
-            nonce: _n,
+            isStatic: _s = undefined,
+            reducedMotion: _rm = undefined,
+            skipAnimations: _sa = undefined,
+            transformPagePoint: _tpp = undefined,
+            nonce: _n = undefined,
             ...rest
-        } = { ...filtered, ...visual }
+        } = { ...filtered, ...visual } as Record<string, any>
         return toSvelteAttrs(rest)
     })
 

@@ -5,6 +5,8 @@ import {
 
 export type SafeToRemove = () => void
 
+let presenceHookId = 0
+
 export function usePresence(
     subscribe: boolean = true
 ): [true, null] | [true] | [false, SafeToRemove] {
@@ -13,7 +15,7 @@ export function usePresence(
     if (context === null) return [true, null]
 
     const { isPresent, onExitComplete, register } = context
-    const id = {}
+    const id = ++presenceHookId
 
     $effect(() => {
         if (subscribe) {

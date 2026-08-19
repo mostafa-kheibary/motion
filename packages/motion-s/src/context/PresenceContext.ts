@@ -24,7 +24,6 @@ export function snapshotPresence(
         custom: presence.custom,
         onExitComplete: presence.onExitComplete,
         register: presence.register,
-        presenceAffectsLayout: presence.presenceAffectsLayout,
     }
 }
 

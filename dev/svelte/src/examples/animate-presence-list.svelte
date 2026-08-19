@@ -1,5 +1,5 @@
 <script>
-    import { AnimatePresence, motion } from "motion-s"
+    import { AnimatePresence, Motion, motion } from "motion-s"
 
     let items = $state([0, 1, 2])
     let n = $state(3)

@@ -4,10 +4,14 @@
         "node_modules",
         "build",
         "**/__tests__/*",
+        "**/*.test.ts",
         "types",
         "dist",
         "cypress",
-        "scripts"
+        "scripts",
+        "vite.config.ts",
+        "playwright.config.ts",
+        "tests"
     ],
     "compilerOptions": {
         "baseUrl": "src",

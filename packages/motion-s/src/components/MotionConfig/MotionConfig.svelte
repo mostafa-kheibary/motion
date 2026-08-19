@@ -1,10 +1,11 @@
-<script>
+<script lang="ts">
     import { resolveTransition } from "motion-dom"
     import { getMotionConfig, setMotionConfig } from "../../context/MotionConfigContext"
     import { loadExternalIsValidProp } from "../../render/dom/utils/filter-props"
     import { useConstant } from "../../utils/use-constant"
+    import type { MotionConfigProps } from "./types"
 
-    let { children, isValidProp, ...config } = $props()
+    let { children, isValidProp, ...config }: MotionConfigProps = $props()
 
     isValidProp && loadExternalIsValidProp(isValidProp)
 

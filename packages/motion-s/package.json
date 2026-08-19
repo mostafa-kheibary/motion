@@ -54,12 +54,11 @@
     ],
     "scripts": {
         "lint": "eslint src/**/*.ts",
-        "build": "yarn clean && yarn generate-elements && svelte-package -i src -o dist",
-        "generate-elements": "node ./scripts/generate-elements.mjs",
+        "build": "yarn clean && svelte-package -i src -o dist",
         "clean": "rm -rf dist types lib",
-        "test": "yarn generate-elements && vitest run",
+        "test": "vitest run",
         "test-e2e": "playwright test",
-        "test-watch": "yarn generate-elements && vitest",
+        "test-watch": "vitest",
         "dev": "yarn watch",
         "watch": "svelte-package -i src -o dist --watch",
         "prepack": "yarn build"
