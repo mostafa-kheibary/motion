@@ -1,0 +1,54 @@
+<script lang="ts">
+    import { motion, AnimatePresence } from "motion-s"
+
+    const parent = {
+        backgroundColor: "white",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+    };
+    const bigParent = {
+        ...parent,
+        width: 400,
+        height: 400,
+        borderRadius: 0,
+        skewX: 45,
+        justifyContent: "flex-start",
+        alignItems: "flex-start",
+    };
+    const smallParent = {
+        ...parent,
+        width: 100,
+        height: 100,
+        borderRadius: 50,
+        skewX: 10,
+    };
+    const child = {
+        backgroundColor: "red",
+    };
+    const bigChild = {
+        ...child,
+        width: 100,
+        height: 100,
+        borderRadius: 20,
+        skewX: 0,
+    };
+    const smallChild = {
+        ...child,
+        width: 50,
+        height: 50,
+        borderRadius: 0,
+        skewX: 45,
+    };
+    let isOn = $state(false)
+    function setIsOn(v) {
+        isOn = typeof v === "function" ? v(isOn) : v
+    }
+</script>
+
+<AnimatePresence>
+    <motion.div id="parent" layoutId="parent" transition={{ duration: 1 }} style={smallParent} onclick={() => setIsOn(!isOn)}><motion.div layoutId="child" transition={{ duration: 1 }} style={smallChild} /></motion.div>
+    {#if isOn}
+        <motion.div id="parent-2" layoutId="parent" transition={{ duration: 1 }} style={bigParent} onclick={() => setIsOn(!isOn)}><motion.div layoutId="child" transition={{ duration: 1 }} style={bigChild} /></motion.div>
+    {/if}
+</AnimatePresence>

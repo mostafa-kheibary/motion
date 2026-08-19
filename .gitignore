@@ -50,4 +50,4 @@ changelog.csv
 
 # Environment files
 .env
-.env.*
+.env.*.cursor/

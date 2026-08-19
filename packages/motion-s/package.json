@@ -1,0 +1,86 @@
+{
+    "name": "motion-s",
+    "version": "12.42.2",
+    "description": "A simple and powerful Svelte animation library",
+    "type": "module",
+    "svelte": "./dist/index.js",
+    "main": "./dist/index.js",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "svelte": "./dist/index.js",
+            "import": "./dist/index.js",
+            "default": "./dist/index.js"
+        },
+        "./m": {
+            "types": "./dist/m.d.ts",
+            "svelte": "./dist/m.js",
+            "import": "./dist/m.js",
+            "default": "./dist/m.js"
+        },
+        "./mini": {
+            "types": "./dist/mini.d.ts",
+            "svelte": "./dist/mini.js",
+            "import": "./dist/mini.js",
+            "default": "./dist/mini.js"
+        },
+        "./dom": {
+            "types": "./dist/dom.d.ts",
+            "import": "./dist/dom.js",
+            "default": "./dist/dom.js"
+        },
+        "./debug": {
+            "types": "./dist/debug.d.ts",
+            "import": "./dist/debug.js",
+            "default": "./dist/debug.js"
+        },
+        "./package.json": "./package.json"
+    },
+    "author": "Matt Perry",
+    "license": "MIT",
+    "repository": "https://github.com/motiondivision/motion/",
+    "sideEffects": false,
+    "keywords": [
+        "svelte animation",
+        "svelte",
+        "animation",
+        "gestures",
+        "drag",
+        "spring",
+        "framer",
+        "waapi"
+    ],
+    "scripts": {
+        "lint": "eslint src/**/*.ts",
+        "build": "yarn clean && svelte-package -i src -o dist",
+        "clean": "rm -rf dist types lib",
+        "test": "vitest run",
+        "test-e2e": "playwright test",
+        "test-watch": "vitest",
+        "dev": "yarn watch",
+        "watch": "svelte-package -i src -o dist --watch",
+        "prepack": "yarn build"
+    },
+    "dependencies": {
+        "framer-motion": "^12.42.2",
+        "motion-dom": "^12.42.2",
+        "motion-utils": "^12.39.0",
+        "tslib": "^2.4.0"
+    },
+    "peerDependencies": {
+        "svelte": "^5.29.0"
+    },
+    "devDependencies": {
+        "@sveltejs/package": "^2.5.0",
+        "@sveltejs/vite-plugin-svelte": "^5.0.0",
+        "@testing-library/jest-dom": "^6.4.2",
+        "@testing-library/svelte": "^5.2.0",
+        "jsdom": "^26.0.0",
+        "svelte": "^5.29.0",
+        "svelte-check": "^4.1.0",
+        "vite": "^6.4.2",
+        "vitest": "^3.0.0"
+    }
+}

@@ -28,7 +28,7 @@ WORKTREE_NODE_MODULES := $(BASE_DIR)/node_modules/.yarn-state.yml
 WORKSPACE_NODE_MODULES := node_modules
 
 # Update node modules if package.json is newer than node_modules or yarn lockfile
-$(WORKTREE_NODE_MODULES) $(WORKSPACE_NODE_MODULES): $(BASE_DIR)/yarn.lock package.json packages/framer-motion/package.json
+$(WORKTREE_NODE_MODULES) $(WORKSPACE_NODE_MODULES): $(BASE_DIR)/yarn.lock package.json packages/framer-motion/package.json packages/motion-s/package.json
 	yarn install
 	touch $@
 
@@ -96,6 +96,9 @@ test-e2e: test-nextjs test-html test-react test-react-19
 
 test-single: build test-mkdir
 	yarn start-server-and-test "yarn dev-server" http://localhost:9990 "cd packages/framer-motion && cypress run --config-file=cypress.json --headed --spec cypress/integration/scroll-accelerate.ts"
+
+test-svelte: build test-mkdir
+	cd $(BASE_DIR)/packages/motion-s && TEST_PORT=$$((10000 + RANDOM % 50000)) yarn test-e2e
 
 lint: bootstrap
 	yarn lint
