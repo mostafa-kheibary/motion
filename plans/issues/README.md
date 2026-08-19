@@ -161,7 +161,7 @@ plan's own gate is satisfied). Classifications:
 | [issue-2658](issue-2658.md) | P2 | M | Keyboard-accessible Reorder via context moveByOffset |
 | [issue-1935](issue-1935.md) | P2 | L | layoutRoot-relative shared layout animation (absorbs issue-2514 scenario) |
 | [issue-3173](issue-3173.md) | P2 | L | AnimateSuspense — BUILD / DOCS / REJECT gate, then probe-pattern design |
-| [issue-2652](issue-2652.md) | P2 | S–M | Drop implicit `@emotion/is-prop-valid` require (breaking; next major) |
+| [issue-2652](issue-2652.md) | P2 | S–M | APPROVED Option A — PR #3783; breaking, next major |
 | [issue-2579](issue-2579.md) | P2 | M | useInView: re-register when ref.current null at first render (real bug shaped as feature) |
 | [issue-2603](issue-2603.md) | P3 | S | onReorder second arg `{value, from, to}` |
 | [issue-2189](issue-2189.md) | P3 | S/M | scrollXMax/scrollYMax on useScroll, or answer with `scrollInfo()` |
@@ -173,7 +173,7 @@ plan's own gate is satisfied). Classifications:
 
 ## Answer-and-close queue (INVALID/SUPPORT; all closes gated)
 
-[issue-2449](issue-2449.md) + [issue-2750](issue-2750.md) (P2 — prove `correctParentTransform` workaround for scaled parents, then documented-limitation close) · [issue-2546](issue-2546.md) (pass `axis:"x"`) · [issue-2568](issue-2568.md) (hold-timer recipe) · [issue-2538](issue-2538.md) · [issue-2503](issue-2503.md) · [issue-2542](issue-2542.md) · [issue-2636](issue-2636.md) (dup of 1725) · [issue-2714](issue-2714.md) · [issue-2716](issue-2716.md) · [issue-2491](issue-2491.md) · [issue-2246](issue-2246.md) (maintainer already wontfixed in-thread; execute) · [issue-2250](issue-2250.md) (same) · [issue-2598](issue-2598.md) · [issue-2642](issue-2642.md) · [issue-2268](issue-2268.md) · [issue-2261](issue-2261.md) · [issue-2655](issue-2655.md) · [issue-2641](issue-2641.md) · [issue-2260](issue-2260.md) · [issue-2566](issue-2566.md) · [issue-2608](issue-2608.md) · [issue-2509](issue-2509.md) · [issue-2676](issue-2676.md) · [issue-2550](issue-2550.md) · [issue-3737](issue-3737.md) (**NO ACTION** — not this repo, maintainer already engaged)
+[issue-2449](issue-2449.md) + [issue-2750](issue-2750.md) (P2 — VERIFIED-WORKAROUND, awaiting close approval: `correctParentTransform` regression-tested for scaled parents in `reorder-scaled-parent.ts` (React 18 + 19); static-scale case covered, animated CSS scale/origin remains the documented projection limitation) · [issue-2546](issue-2546.md) (pass `axis:"x"`) · [issue-2568](issue-2568.md) (hold-timer recipe) · [issue-2538](issue-2538.md) · [issue-2503](issue-2503.md) · [issue-2542](issue-2542.md) · [issue-2636](issue-2636.md) (dup of 1725) · [issue-2714](issue-2714.md) · [issue-2716](issue-2716.md) · [issue-2491](issue-2491.md) · [issue-2246](issue-2246.md) (maintainer already wontfixed in-thread; execute) · [issue-2250](issue-2250.md) (same) · [issue-2598](issue-2598.md) · [issue-2642](issue-2642.md) · [issue-2268](issue-2268.md) · [issue-2261](issue-2261.md) · [issue-2655](issue-2655.md) · [issue-2641](issue-2641.md) · [issue-2260](issue-2260.md) · [issue-2566](issue-2566.md) · [issue-2608](issue-2608.md) · [issue-2509](issue-2509.md) · [issue-2676](issue-2676.md) · [issue-2550](issue-2550.md) · [issue-3737](issue-3737.md) (**NO ACTION** — not this repo, maintainer already engaged)
 
 ## Covered (pointer plans — execute the owning plan)
 
